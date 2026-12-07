@@ -44,23 +44,28 @@ border-radius:50%;font-size:15px;font-weight:700;margin:2px 3px;font-variant-num
 .oc.low span{color:#9fb0c9}
 .oc.mid{border-color:#6b5525;background:#2a2415}.oc.mid span{color:#e6c268}
 .oc.high{border-color:#6e2f39;background:#2c1519}.oc.high span{color:#ff8f9c}
-.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;position:relative}
-.wrap::-webkit-scrollbar{display:none;width:0;height:0}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative;
+ scrollbar-width:thin;scrollbar-color:#33415c transparent}
+.wrap::-webkit-scrollbar{height:7px}
+.wrap::-webkit-scrollbar-track{background:transparent}
+.wrap::-webkit-scrollbar-thumb{background:#33415c;border-radius:4px}
 table{border-collapse:collapse;font-size:13px}
-.trend{min-width:640px}
-.trend th{color:var(--mut);font-size:11px;font-weight:500;padding:2px;text-align:center;
+.trend{min-width:0;width:100%}
+.trend th{color:var(--mut);font-size:10px;font-weight:500;padding:1px 0;text-align:center;
  position:sticky;top:0;background:#131d31}
-.trend td{padding:1px 2px;text-align:center;color:#ff8a8a;font-size:11px;width:17px;height:19px}
-.trend td.pn,.trend th:first-child{position:sticky;left:0;background:#131d31;z-index:2}
-.trend td.pn{color:var(--mut);font-size:11px;text-align:left;padding-right:6px;white-space:nowrap}
+.trend td{padding:1px 0;text-align:center;color:#ff8a8a;font-size:11px;height:19px}
+.trend td.pn,.trend th:first-child{position:sticky;left:0;background:#131d31;z-index:2;width:54px}
+.trend td.pn{color:var(--mut);font-size:11px;text-align:left;padding-left:2px;white-space:nowrap}
 .trend tr:nth-child(even) td{background:#0e1728}
 .trend tr:nth-child(even) td.pn{background:#0e1728}
 .trend.b td{color:#8ad9ff}
-.trend.b{min-width:0;width:100%}
-.trend.b td{width:auto}
-.trend.b td.pn{width:56px}
 .hint{font-size:11px;color:#6b7c9c;text-align:center;margin:6px 0 8px;line-height:1.6}
 .hint b{color:#9fb0c9}
+@media(max-width:640px){
+ .trend{min-width:600px}
+ .trend th{font-size:9px}
+ .trend td{height:17px;font-size:10px}
+}
 .rec{width:100%;min-width:520px}
 .rec td{padding:7px 6px;border-bottom:1px solid #1a2438;text-align:right;white-space:nowrap}
 .rec td.pn,.rec td.dt,.rec td.balls{text-align:left}
