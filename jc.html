@@ -12,9 +12,9 @@ color:var(--txt);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft 
 .disc{max-width:1076px;margin:10px auto 0;padding:7px 12px;border:1px solid #243049;background:#0f172a;
  border-radius:10px;color:#7d8ea8;font-size:11.5px;line-height:1.6}
 .disc b{color:#9fb0c9;font-weight:600}
-.brand{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand{font-size:20px;font-weight:700;letter-spacing:.8px;display:flex;align-items:center;justify-content:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;box-shadow:0 0 10px #60a5fa}
-.sub{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.sub{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.8px}
 a.back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#062033;
  background:linear-gradient(180deg,#8ad9ff,#38bdf8);padding:10px 16px;border-radius:12px;
  text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(56,189,248,.28);letter-spacing:.3px}
@@ -49,8 +49,8 @@ tr.lo td.num:last-child{color:#7fd6b0;font-weight:700}
 </style></head><body>
 <div class="disc">免责声明：本页面仅为赛事数据的统计与展示工具，所有内容仅供参考，<b>不构成任何投注建议</b>，也不提供购彩渠道或引导。请理性看待数据。</div>
 <div class="top">
-  <div><div class="brand"><span class="dot"></span>竞彩视角</div>
-  <span class="sub">未开赛：模型 vs 市场 · 已结束：竞彩让球 vs 亚盘</span></div>
+  <div class="brand"><span class="dot"></span>竞彩视角</div>
+  <div class="sub">未开赛：模型 vs 竞彩 SP · 已结束：竞彩让球 vs 亚盘</div>
   <a class="back" href="./index.html">← 联赛盘路</a>
 </div>
 <main>
@@ -60,11 +60,13 @@ tr.lo td.num:last-child{color:#7fd6b0;font-weight:700}
   </div>
   <section class="card" id="p1">
     <div class="wrap"><table class="tbl">
-      <thead><tr><th>开赛</th><th>联赛</th><th>对阵</th><th>竞彩让球</th><th>胜平负 SP</th><th>模型 主/平/客</th><th>半场平</th><th>大2.5</th><th>市场 主/平/客</th><th>分歧</th></tr></thead>
+      <thead><tr><th>开赛</th><th>联赛</th><th>对阵</th><th>竞彩让球</th><th>胜平负 SP</th><th>模型 主/平/客</th><th>半场平</th><th>大2.5</th><th>SP隐含 主/平/客</th><th>偏差</th></tr></thead>
       <tbody><tr class='hi'><td class='d'>12-08<i>01:30</i></td><td>意甲</td><td class='t'>威尼斯<i>vs</i>萨索洛</td><td class='num'>-1</td><td class='num sp'>2.18/2.90/2.98</td><td class='num'>37% / 24% / 39%</td><td class='num hlc'>43%</td><td class='num hlc'>61%</td><td class='num'>40% / 30% / 29%</td><td class='num hi'>+10pt</td></tr><tr class='hi'><td class='d'>12-08<i>03:45</i></td><td>意甲</td><td class='t'>佛罗伦萨<i>vs</i>卡利亚里</td><td class='num'>-1</td><td class='num sp'>1.53/3.65/4.72</td><td class='num'>47% / 24% / 30%</td><td class='num hlc'>38%</td><td class='num hlc'>58%</td><td class='num'>57% / 24% / 19%</td><td class='num hi'>+11pt</td></tr><tr><td class='d'>12-08<i>03:45</i></td><td>法乙</td><td class='t'>罗德兹<i>vs</i>兰斯</td><td class='num'>+1</td><td class='num sp'>2.82/3.25/2.10</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>31% / 27% / 42%</td><td class='num '>—</td></tr><tr><td class='d'>12-08<i>04:00</i></td><td>西甲</td><td class='t'>塞维利亚<i>vs</i>马拉加</td><td class='num'>-1</td><td class='num sp'>1.25/4.70/7.90</td><td class='num'>65% / 19% / 16%</td><td class='num hlc'>32%</td><td class='num hlc'>65%</td><td class='num'>70% / 19% / 11%</td><td class='num '>-5pt</td></tr><tr class='hi'><td class='d'>12-08<i>04:15</i></td><td>葡超</td><td class='t'>阿尔维卡<i>vs</i>摩雷伦斯</td><td class='num'>-1</td><td class='num sp'>1.78/2.92/4.26</td><td class='num'>44% / 24% / 31%</td><td class='num hlc'>40%</td><td class='num hlc'>56%</td><td class='num'>49% / 30% / 21%</td><td class='num hi'>+11pt</td></tr><tr><td class='d'>12-09<i>01:45</i></td><td>欧冠</td><td class='t'>维京<i>vs</i>费耶诺德</td><td class='num'>+1</td><td class='num sp'>2.34/3.75/2.25</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>38% / 23% / 39%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>罗马<i>vs</i>里斯本</td><td class='num'>-1</td><td class='num sp'>1.38/4.57/5.10</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>64% / 19% / 17%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>巴萨<i>vs</i>曼城</td><td class='num'>-1</td><td class='num sp'>1.84/4.05/2.87</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>48% / 22% / 31%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>那不勒斯<i>vs</i>布鲁日</td><td class='num'>-1</td><td class='num sp'>1.60/4.00/3.80</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>55% / 22% / 23%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>维拉<i>vs</i>巴黎圣曼</td><td class='num'>+1</td><td class='num sp'>3.57/3.90/1.66</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>25% / 23% / 53%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>雅典AEK<i>vs</i>加拉塔萨</td><td class='num'>+1</td><td class='num sp'>2.65/3.55/2.08</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>33% / 25% / 42%</td><td class='num '>—</td></tr><tr><td class='d'>12-09<i>04:00</i></td><td>欧冠</td><td class='t'>曼联<i>vs</i>莱红牛</td><td class='num'>-1</td><td class='num sp'>1.84/4.00/2.90</td><td class='num'>—</td><td class='num hlc'>—</td><td class='num hlc'>—</td><td class='num'>48% / 22% / 30%</td><td class='num '>—</td></tr></tbody>
     </table></div>
     <p class="note" style="margin:10px 0 0">
-      <b>分歧</b> = 模型概率 − 市场隐含概率（取三项差最大的），+8pt 以上标黄、−8pt 标绿；市场概率由竞彩 SP 去水得到（单场返奖率约 87.8%）。<br>
+      <b>模型</b>：用本赛季进失球（含前两季先验、近 5 场微调）算出的胜平负概率。
+      <b>SP 隐含</b>：把竞彩开出的胜平负赔率去掉水位后折算的概率（单场返奖率约 87.8%），可以粗略理解为「盘口认为的概率」。<br>
+      <b>偏差</b> = 模型 − SP 隐含（取三项差最大的），+8pt 以上标黄、−8pt 标绿。
       <b>半场平</b>：用半场进球期望（全场期望的 45%）走泊松，再按两队本赛季实际半场平率做小幅修正；
       <b>大 2.5</b>：同一套进球模型算出的总进球 ≥ 3 概率。
       灰色行是本期未覆盖的联赛（欧冠、欧联、法乙等），没有模型数据。
