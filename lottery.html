@@ -34,7 +34,12 @@ border-radius:50%;font-size:15px;font-weight:700;margin:2px 3px;font-variant-num
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.cols{grid-template-columns:1fr}}
 .hc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hcgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.hci{text-align:center}
+.hci .b{margin:0 auto}
+.hci span{display:block;font-size:11px;color:#8b9bb8;margin-top:3px}
 .tag{font-size:11px;color:var(--mut);margin:2px 4px 2px 0}
+.tag.sub2{color:#65758f;font-size:11px;margin:8px 0 0}
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .oc{background:#0e1728;border:1px solid #1d2a44;border-radius:9px;padding:6px 4px;text-align:center}
 .oc b{font-size:14px;font-variant-numeric:tabular-nums}
@@ -95,21 +100,21 @@ table{border-collapse:collapse;font-size:13px}
   </section>
 
   <section class="card">
-    <div class="card-h"><b>冷热号</b><span>近 30 期出现次数</span></div>
+    <div class="card-h"><b>冷热号</b><span>近 30 期各号码出现次数</span></div>
     <div class="cols">
       <div>
         <div class="tag">前区（1–35）</div>
-        <div class="hc"><span class="tag">热</span><i class='b f'>17</i><i class='b f'>06</i><i class='b f'>24</i><i class='b f'>25</i><i class='b f'>29</i></div>
-        <div class="meta">17:8次 · 6:7次 · 24:7次 · 25:7次 · 29:7次</div>
-        <div class="hc" style="margin-top:8px"><span class="tag">冷</span><i class='b f'>07</i><i class='b f'>16</i><i class='b f'>23</i><i class='b f'>21</i><i class='b f'>28</i></div>
-        <div class="meta">7:1次 · 16:1次 · 23:1次 · 21:2次 · 28:2次</div>
+        <div class="tag sub2">出现最多的 5 个</div>
+        <div class="hcgrid"><div class='hci'><i class='b f'>17</i><span>8 次</span></div><div class='hci'><i class='b f'>06</i><span>7 次</span></div><div class='hci'><i class='b f'>24</i><span>7 次</span></div><div class='hci'><i class='b f'>25</i><span>7 次</span></div><div class='hci'><i class='b f'>29</i><span>7 次</span></div></div>
+        <div class="tag sub2" style="margin-top:12px">出现最少的 5 个</div>
+        <div class="hcgrid"><div class='hci'><i class='b f'>07</i><span>1 次</span></div><div class='hci'><i class='b f'>16</i><span>1 次</span></div><div class='hci'><i class='b f'>23</i><span>1 次</span></div><div class='hci'><i class='b f'>21</i><span>2 次</span></div><div class='hci'><i class='b f'>28</i><span>2 次</span></div></div>
       </div>
       <div>
         <div class="tag">后区（1–12）</div>
-        <div class="hc"><span class="tag">热</span><i class='b b'>09</i><i class='b b'>06</i><i class='b b'>01</i><i class='b b'>04</i><i class='b b'>07</i></div>
-        <div class="meta">9:8次 · 6:7次 · 1:6次 · 4:6次 · 7:6次</div>
-        <div class="hc" style="margin-top:8px"><span class="tag">冷</span><i class='b b'>05</i><i class='b b'>11</i><i class='b b'>02</i><i class='b b'>08</i><i class='b b'>10</i></div>
-        <div class="meta">5:2次 · 11:2次 · 2:4次 · 8:4次 · 10:4次</div>
+        <div class="tag sub2">出现最多的 5 个</div>
+        <div class="hcgrid"><div class='hci'><i class='b b'>09</i><span>8 次</span></div><div class='hci'><i class='b b'>06</i><span>7 次</span></div><div class='hci'><i class='b b'>01</i><span>6 次</span></div><div class='hci'><i class='b b'>04</i><span>6 次</span></div><div class='hci'><i class='b b'>07</i><span>6 次</span></div></div>
+        <div class="tag sub2" style="margin-top:12px">出现最少的 5 个</div>
+        <div class="hcgrid"><div class='hci'><i class='b b'>05</i><span>2 次</span></div><div class='hci'><i class='b b'>11</i><span>2 次</span></div><div class='hci'><i class='b b'>02</i><span>4 次</span></div><div class='hci'><i class='b b'>08</i><span>4 次</span></div><div class='hci'><i class='b b'>10</i><span>4 次</span></div></div>
       </div>
     </div>
   </section>
