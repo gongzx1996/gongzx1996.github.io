@@ -40,6 +40,14 @@ border-radius:50%;font-size:15px;font-weight:700;margin:2px 3px;font-variant-num
 .hci span{display:block;font-size:11.5px;color:#8b9bb8;margin-top:3px;
  font-variant-numeric:tabular-nums;letter-spacing:.2px}
 .tag{font-size:11px;color:var(--mut);margin:2px 4px 2px 0}
+.shape{width:100%;border-collapse:collapse}
+.shape th{font-size:11px;color:#6b7c9c;font-weight:500;text-align:left;padding:0 0 6px;
+ border-bottom:1px solid #1a2438}
+.shape th:nth-child(2){width:86px}
+.shape th:last-child{text-align:right}
+.shape td{padding:6px 0;border-bottom:1px solid #162033;font-size:13px;color:#9fb0c9}
+.shape td.v{color:#e8eefc;font-weight:700;font-variant-numeric:tabular-nums}
+.shape td.g{color:#8b9bb8;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
 .tag.sub2{color:#65758f;font-size:11px;margin:8px 0 0}
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .oc{background:#0e1728;border:1px solid #1d2a44;border-radius:9px;padding:6px 4px;text-align:center}
@@ -121,6 +129,14 @@ table{border-collapse:collapse;font-size:13px}
         <div class="hcgrid"><div class='hci'><i class='b b'>05</i><span>2 次</span></div><div class='hci'><i class='b b'>11</i><span>2 次</span></div><div class='hci'><i class='b b'>02</i><span>4 次</span></div><div class='hci'><i class='b b'>08</i><span>4 次</span></div><div class='hci'><i class='b b'>10</i><span>4 次</span></div></div>
       </div>
     </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><b>形态统计</b><span>近 30 期 · 前区</span></div>
+    <table class="shape">
+      <thead><tr><th>指标</th><th>最近一期</th><th>近 30 期最常见</th></tr></thead>
+      <tbody><tr><td>和值</td><td class='v'>94</td><td class='g'>90–99（11 次）</td></tr><tr><td>跨度</td><td class='v'>29</td><td class='g'>25–29（9 次）</td></tr><tr><td>奇偶比</td><td class='v'>4:1</td><td class='g'>2:3（11 次）</td></tr><tr><td>大小比</td><td class='v'>2:3</td><td class='g'>3:2（12 次）</td></tr><tr><td>区间比</td><td class='v'>1:2:2</td><td class='g'>2:1:2（6 次）</td></tr><tr><td>012 路</td><td class='v'>1:1:3</td><td class='g'>1:2:2（5 次）</td></tr><tr><td>连号</td><td class='v'>0 组</td><td class='g'>13 期有连号（43%）</td></tr><tr><td>重号</td><td class='v'>1 个</td><td class='g'>平均 0.9 个</td></tr></tbody>
+    </table>
   </section>
 
 
