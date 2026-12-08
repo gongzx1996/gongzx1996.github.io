@@ -16,9 +16,12 @@ border-radius:10px;color:#7d8ea8;font-size:11.5px;line-height:1.6;text-align:cen
 .brand{font-size:20px;font-weight:700;letter-spacing:.8px;display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px #ffd166}
 .sub{font-size:11.5px;color:var(--mut);letter-spacing:.8px}
-.hdright{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.navbtn{font-size:13.5px;font-weight:700;color:#3a2a05;background:linear-gradient(180deg,#ffe08a,#f6c344);
-padding:8px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.navrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.navbtn{display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;
+color:#3a2a05;background:linear-gradient(180deg,#ffe08a,#f6c344);padding:7px 12px;border-radius:9px;
+text-decoration:none;white-space:nowrap}
+.navbtn.home{color:#c9d6ea;background:#182339;border:1px solid #2c3b58}
+.navbtn.red{color:#3a0707;background:linear-gradient(180deg,#ffb3b3,#ef5350)}
 .navbtn.b2{color:#052e22;background:linear-gradient(180deg,#6ee7c8,#34d399)}
 .navbtn.b3{color:#062033;background:linear-gradient(180deg,#8ad9ff,#38bdf8)}
 main{max-width:860px;margin:0 auto;padding:0 12px}
@@ -95,7 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 <div class="top">
   <div class="brand"><span class="dot"></span>排列三</div>
   <div class="sub">走势（连线） · 冷热 · 和值 · 和尾</div>
-  <div class="hdright"><a class="navbtn" href="./index.html" style="background:#182339;color:#c9d6ea;border:1px solid #2c3b58">首页</a><a class="navbtn" href="./lottery.html">大乐透</a><a class="navbtn b2" href="./league.html">联赛盘路</a><a class="navbtn b3" href="./jc.html">竞彩视角</a></div>
+  <div class="navrow"><a class="navbtn home" href="./index.html">首页</a><a class="navbtn b2" href="./league.html">联赛盘路</a><a class="navbtn b3" href="./jc.html">竞彩视角</a><a class="navbtn red" href="./lottery.html">大乐透</a></div>
 </div>
 <main>
   <div class="card">
