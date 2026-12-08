@@ -415,7 +415,9 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
   var rows=[].slice.call(document.querySelectorAll('#vtab tbody tr'));
   var btns=[].slice.call(document.querySelectorAll('.vbar .rg[data-vn]'));
   var sum=document.getElementById('vsum');
+  var current = 60;
   function apply(n){
+    current = n;
     var from = n ? Math.max(0, rows.length - n) : 0;
     rows.forEach(function(r,i){ r.style.display = i < (rows.length - from) ? '' : 'none'; });
     if(sum) sum.textContent = '共 ' + rows.length + ' 期，显示最新 ' + (rows.length - from) + ' 期';
@@ -425,11 +427,14 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
   apply(60);
 
   window.exportVibe = function(){
-    var b = document.querySelector('.vbar .rg[data-vn].on');
-    var n = b ? +b.getAttribute('data-vn') : 60;
+    var n = current;
+    // 强制按当前区间设置可见性，保证导出内容与所选一致
+    var keep = n ? n : rows.length;
+    rows.forEach(function(r, i){ r.style.display = i < keep ? '' : 'none'; });
     var name = n ? ('近 ' + n + ' 期') : '全部';
     exportImg('.vtab', '001 场次走势（' + name + '）',
       [100,240,48,48,48,26,26,26,26,26,26,26,26,34,34,34,34,34,34,34,34,34], true);
+    apply(n);
   };
 })();
 </script>
@@ -499,7 +504,7 @@ document.getElementById('t5').onclick=function(){sw(5)};
     var rgs = [].slice.call(document.querySelectorAll('.sbar .rg[data-sn]'));
     var info = document.getElementById('sginfo');
     var PER = 30, page = 1, range = 60;
-    function pool(){ return range ? rows.slice(Math.max(0, rows.length - range)) : rows; }
+    function pool(){ return range ? rows.slice(0, range) : rows; }
     function render(){
       var p = pool(), pages = Math.max(1, Math.ceil(p.length / PER));
       if (page > pages) page = pages;
@@ -527,11 +532,12 @@ document.getElementById('t5').onclick=function(){sw(5)};
     });
     window.exportSingle = function(){
       var p = pool();
-      var prev = p.map(function(r){ return r.style.display; });
-      p.forEach(function(r){ r.style.display = ''; });
+      var start = rows.indexOf(p[0]);
+      // 区间内全显示，区间外全部隐藏
+      rows.forEach(function(r, i){ r.style.display = (i >= start && i < start + p.length) ? '' : 'none'; });
       var name = range ? ('近 ' + range + ' 期') : '全部';
       exportImg('.tbl.sg', '单关走势（' + name + '）', [64,70,186,50,50,50,54,80,50], true);
-      p.forEach(function(r,i){ r.style.display = prev[i]; });
+      render();
     };
     render();
   })();
