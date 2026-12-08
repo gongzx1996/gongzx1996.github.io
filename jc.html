@@ -280,7 +280,7 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
       <button class="rg" data-lo="3" data-hi="4">3+4 球</button>
       <span class="rgsep">|</span>
       <span id="rgsum" class="rgsum"></span>
-      <span class="exright"><button class="exbtn" onclick="exportImg('.tbl.f6','001–006 总进球遗漏',[64,54,74,74,74,74,74,74],true)">一键出图</button></span>
+      <span class="exright"><button class="exbtn" onclick="exportOmission()">一键出图</button></span>
     </div>
     <p class="note" style="margin:0 0 10px">
       每天取竞彩编号 001–006 的场次，统计<b>总进球遗漏</b>。<b>「中」＝该场总进球落在所选区间</b>；没中显示<b>该列连续多少期没中</b>；<b>「无」＝当天没有这场</b>，不计入遗漏也不打断连出。表格显示最近 30 天，底部统计为全部历史。
@@ -469,6 +469,16 @@ document.getElementById('t5').onclick=function(){sw(5)};
     })(btns[i]);
   }
   apply(1,2);
+
+  window.exportOmission = function(){
+    var b = document.querySelector('#p4 .rangebar .rg.on');
+    var lo = b ? b.getAttribute('data-lo') : '1';
+    var hi = b ? b.getAttribute('data-hi') : '2';
+    var MAP = {"1-2":"1+2 球","2-3":"2+3 球","3-4":"3+4 球"};
+    var name = MAP[lo + '-' + hi] || (lo + '+' + hi + ' 球');
+    exportImg('.tbl.f6', '001–006 总进球遗漏（' + name + '）',
+      [64,54,74,74,74,74,74,74], true);
+  };
 })();
 </script>
 
