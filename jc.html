@@ -111,7 +111,8 @@ td.g6.none{color:#3f4d66;font-size:12px}
 td.wd{color:#7d8ea8;font-size:12px}
 .f6 tfoot td{background:#0a1322;font-weight:700;color:#9fb0c9;text-align:center;
  font-variant-numeric:tabular-nums;border-top:1px solid #2b3a57;padding:9px 6px}
-.f6 tfoot tr:first-child td{border-top:2px solid #34d399}
+.f6 tfoot tr:first-child td{border-top:2px solid #34d399;padding-top:8px}
+.f6 tfoot tr:last-child td{border-bottom:0}
 .f6 tfoot td:first-child{text-align:left}
 .colorleg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;
  color:#7d8ea8;margin:10px 0 0;line-height:1.9}
@@ -253,7 +254,6 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
       <div class="kv"><b>637</b><span>最低赔中出</span></div>
       <div class="kv"><b>357</b><span>中间赔中出</span></div>
       <div class="kv"><b>256</b><span>最高赔中出</span></div>
-      <div class="kv exwrap"><b style="font-size:13px">走势图</b><span>可一键出图</span></div>
     </div>
     <div class="vbar"><span class="exright"><button class="exbtn" onclick="exportImg('.tbl.sg','单关走势',[64,70,186,50,50,50,54,80,50],true)">一键出图</button></span></div>
     <p class="colorleg">
@@ -303,7 +303,7 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
     
 <style>
 .vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.vtab{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:840px}
+.vtab{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:840px;table-layout:fixed}
 .vtab th,.vtab td{padding:6px 3px;border-bottom:1px solid #16202f;text-align:center;white-space:nowrap}
 .vtab thead th{background:#131d31;color:#8b9bb8;font-weight:600;font-size:11px;position:sticky;top:0;z-index:3}
 .vtab thead tr:first-child th{border-bottom:1px solid #26324b}
@@ -317,23 +317,23 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
 .vtab td.v2 em{font-style:normal;color:#4f6a92;margin:0 4px;font-size:10px}
 .vtab td.v3{font-variant-numeric:tabular-nums;min-width:96px}
 .vtab td.v3 .od{display:inline-block;padding:1px 3px;border-radius:4px;color:#a9bcd8;margin:0 1px}
-.vtab td.v3 .od.top{background:#2b3f63;color:#cfe4ff;font-weight:700}
+.vtab td.v3 .od.top{background:#e2596b;color:#ffffff;font-weight:700}
 .vtab td.vg{width:26px;font-weight:700;color:#0b1120;font-size:11px}
 .vtab td.vg.on{background:#f0a35e;color:#2a1a05}
 .vtab td.vg.hot{background:#e2596b;color:#fff}
 .vtab td.vh{width:33px;font-weight:700;color:#0b1120;font-size:10.5px}
 .vtab td.vh.on{background:#7bd6a8;color:#06301f}
-.vtab td.vh.rev{background:#ffd166;color:#3a2a05}
+.vtab td.vh.rev{background:#e2596b;color:#ffffff}
 .vtab tbody tr:nth-child(even) td{background:#0f1826}
 .vtab tbody tr:nth-child(even) td.v1{background:#0c1422}
 .vtab tbody tr:hover td{background:#16233a}
 .vtab tbody tr:hover td.v1{background:#16233a}
 .vtab tfoot td{background:#0a1322;border-top:1px solid #26324b;font-size:11px;color:#9fb0c9;
  font-variant-numeric:tabular-nums}
-.vtab tfoot tr:first-child td{border-top:2px solid #34d399}
+.vtab tfoot tr:first-child td{border-top:2px solid #34d399;padding-top:7px}
+.vtab tfoot td.vf{background:#0a1322}
 .vtab td.vf{text-align:left;padding-left:10px;font-weight:700;color:#8fa8c8}
-.vtab td.vfs{width:26px}
-.vtab td.vfs.hf{width:33px}
+.vtab td.vfs{padding:5px 2px}
 .vkpi{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .vkpi div{background:linear-gradient(180deg,#101d31,#0d1626);border:1px solid #1d2a44;border-radius:10px;
  padding:8px 13px;min-width:92px}
@@ -368,6 +368,14 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
   赔率里<b style="color:#cfe4ff">深蓝底＝该场最高赔</b>。按日期倒序，最新在最上。
 </p>
 <div class="wrap"><table class="vtab" id="vtab">
+  <colgroup>
+    <col style="width:96px"><col><col style="width:104px">
+    <col style="width:26px"><col style="width:26px"><col style="width:26px"><col style="width:26px">
+    <col style="width:26px"><col style="width:26px"><col style="width:26px"><col style="width:26px">
+    <col style="width:33px"><col style="width:33px"><col style="width:33px">
+    <col style="width:33px"><col style="width:33px"><col style="width:33px">
+    <col style="width:33px"><col style="width:33px"><col style="width:33px">
+  </colgroup>
   <thead>
     <tr>
       <th rowspan="2">期号</th><th rowspan="2">联赛 / 对阵</th><th rowspan="2">胜平负</th>
@@ -541,11 +549,11 @@ document.getElementById('t5').onclick=function(){sw(5)};
 (function(){
   function cellStyle(c){
     var k = c.className || '';
-    if (k.indexOf('vg hot') >= 0) return {bg:'#e2596b', fg:'#fff', bold:1};
+    if (k.indexOf('vg hot') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
     if (k.indexOf('vg on') >= 0) return {bg:'#f0a35e', fg:'#2a1a05', bold:1};
-    if (k.indexOf('vh rev') >= 0) return {bg:'#ffd166', fg:'#3a2a05', bold:1};
+    if (k.indexOf('vh rev') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
     if (k.indexOf('vh on') >= 0) return {bg:'#7bd6a8', fg:'#06301f', bold:1};
-    if (k.indexOf('od top') >= 0) return {bg:'#2b3f63', fg:'#cfe4ff', bold:1};
+    if (k.indexOf('od top') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
     if (k.indexOf('hit') >= 0) return {bg:'#1a6b4f', fg:'#eafff6', bold:1};
     if (k.indexOf('none') >= 0) return {fg:'#46566f'};
     if (k.indexOf('win low') >= 0) return {bg:'#143d31', fg:'#7fe3c0', bold:1};
@@ -558,16 +566,17 @@ document.getElementById('t5').onclick=function(){sw(5)};
     if (k.indexOf('t高') >= 0) return {fg:'#ff9f9f', bold:1};
     if (k.indexOf('deep') >= 0) return {fg:'#ff9f9f', bold:1};
     if (k.indexOf('shallow') >= 0) return {fg:'#7fd6b0', bold:1};
-    if (k.indexOf('g6') >= 0) return {fg:'#c8d6ea'};
     return {fg:'#c8d6ea'};
   }
 
-  function build(tbl, title, widths, reverse){
+  function build(tbl, title, widths, reverse, subtitle){
     var dpr = window.devicePixelRatio > 1 ? 2 : 1;
-    var padX = 12, rowH = 30, titleH = 46;
+    var padX = 12, rowH = 28, titleH = subtitle ? 58 : 42;
     var W = widths.reduce(function(a,b){return a+b;},0) + padX*2;
+
     var headR = [], bodyR = [], footR = [];
     [].slice.call(tbl.querySelectorAll('tr')).forEach(function(tr){
+      if (tr.style && tr.style.display === 'none') return;
       var cells = [].slice.call(tr.children).filter(function(c){
         return c.tagName === 'TD' || c.tagName === 'TH';
       });
@@ -578,41 +587,63 @@ document.getElementById('t5').onclick=function(){sw(5)};
       else bodyR.push(item);
     });
     if (reverse) bodyR.reverse();
-    var data = headR.concat(bodyR, footR);
-    var H = titleH + data.length*rowH + padX*2;
+    var rows = headR.concat(bodyR, footR);
+
+    var occ = [], items = [];
+    rows.forEach(function(row, r){
+      occ[r] = occ[r] || [];
+      var c = 0;
+      row.cells.forEach(function(cell){
+        while (occ[r][c]) c++;
+        var cs = parseInt(cell.getAttribute('colspan') || '1', 10);
+        var rs = parseInt(cell.getAttribute('rowspan') || '1', 10);
+        for (var i = 0; i < rs; i++){
+          occ[r+i] = occ[r+i] || [];
+          for (var j = 0; j < cs; j++) occ[r+i][c+j] = true;
+        }
+        items.push({r:r, c:c, cs:cs, rs:rs, cell:cell, head:row.head, foot:row.foot});
+        c += cs;
+      });
+    });
+
+    var H = titleH + rows.length*rowH + padX*2;
     var cv = document.createElement('canvas');
     cv.width = W*dpr; cv.height = H*dpr;
     var ctx = cv.getContext('2d');
     ctx.scale(dpr, dpr);
     ctx.fillStyle = '#0b1120'; ctx.fillRect(0,0,W,H);
     ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#e8eefc';
     ctx.font = 'bold 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.textAlign = 'left';
     ctx.fillText(title, padX, 22);
-    ctx.fillStyle = '#5f708c';
-    ctx.font = '11px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    var d = new Date();
-    ctx.fillText('league-odds · ' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(), padX, 38);
-    var y = titleH;
-    data.forEach(function(row, ri){
-      ctx.fillStyle = row.head ? '#1b2942' : (row.foot ? '#0a1322' : (ri % 2 ? '#0f1829' : '#0b1120'));
-      ctx.fillRect(0, y, W, rowH);
-      var x = padX, ci = 0;
-      row.cells.forEach(function(cell){
-        var span = parseInt(cell.getAttribute('colspan') || '1', 10);
-        var w = 0;
-        for (var k=0;k<span;k++) w += (widths[ci+k] || 60);
-        var st = cellStyle(cell);
-        if (st.bg){ ctx.fillStyle = st.bg; ctx.fillRect(x+1, y+3, w-2, rowH-6); }
-        ctx.fillStyle = st.fg;
-        ctx.font = (st.bold ? 'bold ' : '') + '13px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-        var left = (ci < 2);
-        ctx.textAlign = left ? 'left' : 'center';
-        ctx.fillText(cell.textContent.trim(), left ? x+8 : x+w/2, y+rowH/2);
-        x += w; ci += span;
-      });
-      y += rowH;
+    if (subtitle){
+      ctx.fillStyle = '#5f708c';
+      ctx.font = '11.5px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(subtitle, padX, 42);
+    }
+
+    // 行底色
+    rows.forEach(function(row, r){
+      ctx.fillStyle = row.head ? '#1b2942' : (row.foot ? '#0a1322' : (r % 2 ? '#0f1829' : '#0b1120'));
+      ctx.fillRect(0, titleH + r*rowH, W, rowH);
+    });
+
+    items.forEach(function(it){
+      var x = padX, w = 0;
+      for (var k = 0; k < it.c; k++) x += (widths[k] || 50);
+      for (var k2 = 0; k2 < it.cs; k2++) w += (widths[it.c + k2] || 50);
+      var y = titleH + it.r*rowH;
+      var h = it.rs*rowH;
+      var st = cellStyle(it.cell);
+      var txt = (it.cell.textContent || '').trim();
+      if (st.bg){ ctx.fillStyle = st.bg; ctx.fillRect(x+1, y+2, w-2, h-4); }
+      if (!txt) return;
+      ctx.fillStyle = st.fg || '#c8d6ea';
+      ctx.font = (st.bold ? 'bold ' : '') + '12.5px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      var left = (it.c < 3);
+      ctx.textAlign = left ? 'left' : 'center';
+      ctx.fillText(txt, left ? x+7 : x + w/2, y + h/2);
     });
     return cv;
   }
@@ -643,10 +674,11 @@ document.getElementById('t5').onclick=function(){sw(5)};
     document.body.appendChild(m);
   }
 
-  window.exportImg = function(sel, title, widths, reverse){
+  window.exportImg = function(sel, title, widths, reverse, subtitle){
     var tbl = document.querySelector(sel);
     if (!tbl) return;
-    try { show(build(tbl, title, widths, reverse), title); }
+    var sub = (typeof window.EXPORT_SUBTITLE === 'string') ? window.EXPORT_SUBTITLE : (subtitle || '');
+    try { show(build(tbl, title, widths, reverse, sub), title); }
     catch (e) { alert('出图失败：' + e.message); }
   };
 })();
