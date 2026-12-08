@@ -30,6 +30,8 @@ main{max-width:1100px;margin:0 auto;padding:0 12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .kv{background:#0e1728;border:1px solid #1d2a44;border-radius:10px;padding:10px;text-align:center}
 .kv b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.kv b i{display:inline-block;font-style:normal;font-size:11px;font-weight:600;
+ color:#7d8ea8;margin-left:5px;vertical-align:2px}
 .kv span{font-size:11px;color:var(--mut)}
 .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .tab{padding:5px 12px;border-radius:10px;border:1px solid var(--line);background:#111a2d;color:var(--mut);
@@ -250,10 +252,11 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
   <section class="card hide" id="p3">
     <div class="kpis">
       <div class="kv"><b>1250</b><span>单关场次</span></div>
-      <div class="kv"><b>320</b><span>全场平局</span></div>
-      <div class="kv"><b>637</b><span>最低赔中出</span></div>
-      <div class="kv"><b>357</b><span>中间赔中出</span></div>
-      <div class="kv"><b>256</b><span>最高赔中出</span></div>
+      <div class="kv"><b>320<i>26%</i></b><span>全场平局</span></div>
+      <div class="kv"><b>529<i>42%</i></b><span>半场平局</span></div>
+      <div class="kv"><b>637<i>51%</i></b><span>最低赔中出</span></div>
+      <div class="kv"><b>357<i>29%</i></b><span>中间赔中出</span></div>
+      <div class="kv"><b>256<i>20%</i></b><span>最高赔中出</span></div>
     </div>
     <div class="vbar sbar">
       <span class="rgsep" style="color:#7d8ea8;font-size:12px">显示</span>
