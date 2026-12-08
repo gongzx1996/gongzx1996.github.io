@@ -68,6 +68,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 .rec thead th:first-child,.rec thead th:nth-child(2),.rec thead th:nth-child(3){text-align:left}
 .stat{font-size:12.5px;color:#9fb0c9;line-height:1.9}
 .stat b{color:#e8eefc}
+.omgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.omi{width:100%;border-collapse:collapse;font-size:12.5px}
+.omi th{font-size:10.5px;color:#6b7c9c;font-weight:500;text-align:right;padding:0 4px 6px;border-bottom:1px solid #1a2438}
+.omi th:first-child{text-align:left}
+.omi td{padding:5px 4px;text-align:right;border-bottom:1px solid #162033;font-variant-numeric:tabular-nums;color:#c8d6ea}
+.omi td.od{text-align:left;color:#8b9bb8}
+.omi td.om{color:#9fb0c9}
+.omi td.oa{color:#7d8ea8}
+@media(max-width:640px){ .omgrid{grid-template-columns:1fr} }
 .note{color:#6b7c9c;font-size:11.5px;line-height:1.8;padding:0 6px}
 @media(max-width:640px){
  .rec thead{display:none}
@@ -108,6 +117,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}
     <div class="pos">百位</div><div class="hot-grid"><div class='hcell '><b>0</b><span>9</span></div><div class='hcell hot'><b>1</b><span>13</span></div><div class='hcell hot'><b>2</b><span>17</span></div><div class='hcell '><b>3</b><span>10</span></div><div class='hcell '><b>4</b><span>8</span></div><div class='hcell '><b>5</b><span>11</span></div><div class='hcell cold'><b>6</b><span>7</span></div><div class='hcell cold'><b>7</b><span>5</span></div><div class='hcell '><b>8</b><span>8</span></div><div class='hcell '><b>9</b><span>12</span></div></div>
     <div class="pos">十位</div><div class="hot-grid"><div class='hcell '><b>0</b><span>8</span></div><div class='hcell cold'><b>1</b><span>7</span></div><div class='hcell '><b>2</b><span>10</span></div><div class='hcell '><b>3</b><span>8</span></div><div class='hcell '><b>4</b><span>10</span></div><div class='hcell '><b>5</b><span>8</span></div><div class='hcell '><b>6</b><span>12</span></div><div class='hcell hot'><b>7</b><span>17</span></div><div class='hcell '><b>8</b><span>8</span></div><div class='hcell '><b>9</b><span>12</span></div></div>
     <div class="pos">个位</div><div class="hot-grid"><div class='hcell hot'><b>0</b><span>17</span></div><div class='hcell '><b>1</b><span>11</span></div><div class='hcell '><b>2</b><span>12</span></div><div class='hcell hot'><b>3</b><span>13</span></div><div class='hcell cold'><b>4</b><span>7</span></div><div class='hcell cold'><b>5</b><span>6</span></div><div class='hcell '><b>6</b><span>10</span></div><div class='hcell '><b>7</b><span>11</span></div><div class='hcell cold'><b>8</b><span>5</span></div><div class='hcell '><b>9</b><span>8</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><b>遗漏统计</b><span>近 300 期 · 单位：期</span></div>
+    <div class="omgrid">
+      <div class="omblk"><div class="pos">百位</div>
+        <table class="omi"><thead><tr><th>数字</th><th>当前</th><th>最大</th><th>平均</th></tr></thead>
+        <tbody><tr><td class='od'>0</td><td>14</td><td class='om'>30</td><td class='oa'>7.8</td></tr><tr><td class='od'>1</td><td>11</td><td class='om'>31</td><td class='oa'>8.1</td></tr><tr><td class='od'>2</td><td>1</td><td class='om'>49</td><td class='oa'>7.8</td></tr><tr><td class='od'>3</td><td>3</td><td class='om'>34</td><td class='oa'>9.7</td></tr><tr><td class='od'>4</td><td>6</td><td class='om'>29</td><td class='oa'>9.3</td></tr><tr><td class='od'>5</td><td>2</td><td class='om'>32</td><td class='oa'>9.3</td></tr><tr><td class='od'>6</td><td>42</td><td class='om'>42</td><td class='oa'>12.6</td></tr><tr><td class='od'>7</td><td>15</td><td class='om'>23</td><td class='oa'>9.0</td></tr><tr><td class='od'>8</td><td>13</td><td class='om'>42</td><td class='oa'>10.5</td></tr><tr><td class='od'>9</td><td>0</td><td class='om'>55</td><td class='oa'>7.6</td></tr></tbody></table></div>
+      <div class="omblk"><div class="pos">十位</div>
+        <table class="omi"><thead><tr><th>数字</th><th>当前</th><th>最大</th><th>平均</th></tr></thead>
+        <tbody><tr><td class='od'>0</td><td>9</td><td class='om'>76</td><td class='oa'>10.5</td></tr><tr><td class='od'>1</td><td>1</td><td class='om'>32</td><td class='oa'>7.6</td></tr><tr><td class='od'>2</td><td>3</td><td class='om'>25</td><td class='oa'>9.7</td></tr><tr><td class='od'>3</td><td>2</td><td class='om'>28</td><td class='oa'>9.7</td></tr><tr><td class='od'>4</td><td>11</td><td class='om'>28</td><td class='oa'>8.1</td></tr><tr><td class='od'>5</td><td>7</td><td class='om'>29</td><td class='oa'>9.3</td></tr><tr><td class='od'>6</td><td>17</td><td class='om'>64</td><td class='oa'>9.3</td></tr><tr><td class='od'>7</td><td>0</td><td class='om'>24</td><td class='oa'>7.8</td></tr><tr><td class='od'>8</td><td>24</td><td class='om'>38</td><td class='oa'>10.5</td></tr><tr><td class='od'>9</td><td>6</td><td class='om'>41</td><td class='oa'>8.4</td></tr></tbody></table></div>
+      <div class="omblk"><div class="pos">个位</div>
+        <table class="omi"><thead><tr><th>数字</th><th>当前</th><th>最大</th><th>平均</th></tr></thead>
+        <tbody><tr><td class='od'>0</td><td>0</td><td class='om'>31</td><td class='oa'>7.3</td></tr><tr><td class='od'>1</td><td>15</td><td class='om'>22</td><td class='oa'>8.4</td></tr><tr><td class='od'>2</td><td>2</td><td class='om'>41</td><td class='oa'>9.0</td></tr><tr><td class='od'>3</td><td>6</td><td class='om'>27</td><td class='oa'>8.4</td></tr><tr><td class='od'>4</td><td>9</td><td class='om'>29</td><td class='oa'>9.0</td></tr><tr><td class='od'>5</td><td>1</td><td class='om'>37</td><td class='oa'>8.7</td></tr><tr><td class='od'>6</td><td>14</td><td class='om'>39</td><td class='oa'>9.0</td></tr><tr><td class='od'>7</td><td>4</td><td class='om'>33</td><td class='oa'>8.7</td></tr><tr><td class='od'>8</td><td>27</td><td class='om'>85</td><td class='oa'>15.7</td></tr><tr><td class='od'>9</td><td>33</td><td class='om'>58</td><td class='oa'>9.0</td></tr></tbody></table></div>
+    </div>
+    <p class="note" style="margin:10px 0 0">
+      当前＝距离上次开出过了多少期；最大＝本数据范围内最长的一次间隔；平均＝历史上平均多久出一次。
+      遗漏只反映历史间隔，<b>不代表某个数字“该出了”</b>——每期开奖相互独立。
+    </p>
   </div>
 
   <div class="card">
