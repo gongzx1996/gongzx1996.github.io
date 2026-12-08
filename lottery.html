@@ -30,7 +30,21 @@ border-radius:50%;font-size:15px;font-weight:700;margin:2px 3px;font-variant-num
 .ball.f{background:linear-gradient(180deg,#ff8a8a,#e05555);color:#2a0808}
 .ball.bk{background:linear-gradient(180deg,#8ad9ff,#3b82f6);color:#052033}
 .latest u{text-decoration:none;width:10px}
+@media(max-width:640px){
+ .latest{gap:5px;flex-wrap:nowrap;justify-content:center}
+ .latest .ball{width:30px;height:30px;font-size:13px;margin:0;flex:0 0 auto}
+ .latest u{width:6px;flex:0 0 6px}
+ .notice{padding:10px 12px}
+ .ntxt{font-size:12px}
+}
 .meta{color:var(--mut);font-size:12px;margin-top:6px}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+ background:linear-gradient(90deg,#2a1a1f,#1a1520);border:1px solid #5a2a33;border-left:3px solid #ef5350;
+ border-radius:12px;padding:10px 14px;margin-bottom:12px;text-align:center}
+.ntag{font-size:11px;font-weight:700;color:#ffb3b3;background:#3a1a20;border:1px solid #6e2f39;
+ border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ntxt{font-size:12.5px;color:#c9b6bb;line-height:1.6}
+.ntxt b{color:#ffd9d9}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.cols{grid-template-columns:1fr}}
 .hc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -105,10 +119,15 @@ table{border-collapse:collapse;font-size:13px}
   <div class="hdright"><a class="navbtn" href="./index.html">← 联赛盘路</a><a class="navbtn blue" href="./jc.html">竞彩视角 →</a></div>
 </div>
 <main>
+  <div class="notice">
+    <span class="ntag">开奖公告</span>
+    <span class="ntxt">第 <b>26140</b> 期 · 2026-12-07（周一）21:25 开奖 · 奖池滚存 <b>7.26 亿</b></span>
+  </div>
+
   <section class="card">
-    <div class="card-h"><b>最新一期</b><span>第 26140 期 · 2026-12-07</span></div>
+    <div class="card-h"><b>最新一期</b><span>开奖号码</span></div>
     <div class="latest"><i class='ball f'>02</i><i class='ball f'>04</i><i class='ball f'>12</i><i class='ball f'>18</i><i class='ball f'>27</i><u></u><i class='ball bk'>05</i><i class='ball bk'>12</i></div>
-    <div class="meta">销量 3.01 亿 · 奖池 7.26 亿 · 共 600 期历史</div>
+    <div class="meta">本期销量 3.01 亿 · 共 600 期历史</div>
   </section>
 
   <section class="card">
