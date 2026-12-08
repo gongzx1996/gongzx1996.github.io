@@ -190,8 +190,21 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
  .tbl.f6 tbody td::before,.vtab tbody td::before{content:none!important}
  .tbl.f6 tbody td.d,.tbl.f6 tbody td.wd{text-align:left!important;padding-left:6px!important}
  .tbl.f6 td.g6{width:auto}
- .vtab{min-width:720px!important}
- #p5 .wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ /* 001 走势：滑动容器 */
+ .vtab{min-width:640px!important;font-size:10.5px!important}
+ .vtab th,.vtab td{padding:4px 1px!important}
+ #p5 .wrap{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
+ .vtab td.v1{min-width:74px!important;padding-left:5px!important}
+ .vtab td.v1 b{font-size:11px!important}
+ .vtab td.v1 i{font-size:9px!important}
+
+ /* 001–006 遗漏：压到 320px 内 */
+ .tbl.f6{table-layout:fixed!important;width:100%!important;font-size:10.5px!important}
+ .tbl.f6 th,.tbl.f6 td{padding:3px 1px!important;font-size:10.5px!important;overflow:hidden;text-overflow:ellipsis}
+ .tbl.f6 th:nth-child(1),.tbl.f6 td:nth-child(1){width:44px!important}
+ .tbl.f6 th:nth-child(2),.tbl.f6 td:nth-child(2){width:30px!important;font-size:9.5px!important}
+ .tbl.f6 td.g6{font-size:11px!important}
+ .tbl.f6 tfoot td{font-size:10px!important}
 }
 </style></head><body>
 <div class="disc">免责声明：本页面仅为赛事数据的统计与展示工具，所有内容仅供参考，<b>不构成任何投注建议</b>，也不提供购彩渠道或引导。请理性看待数据。</div>
