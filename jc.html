@@ -61,6 +61,17 @@ td.sgo.win.low{background:#143d31;color:#7fe3c0}
 td.sgo.win.mid{background:#4a3a12;color:#ffd166}
 td.sgo.win.high{background:#4a1d22;color:#ff9f9f}
 td.tier.t低{color:#7fe3c0} td.tier.t中{color:#ffd166} td.tier.t高{color:#ff9f9f}
+.rangebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;
+ color:#7d8ea8;margin:0 0 10px;line-height:1.9}
+.rg{font-family:inherit;font-size:12px;font-weight:600;color:#9fb0c9;background:#182339;
+ border:1px solid #243049;border-radius:7px;padding:5px 10px;cursor:pointer}
+.rg.on{color:#052e22;background:linear-gradient(180deg,#6ee7c8,#34d399);border-color:#34d399}
+.rgsep{color:#33415c}
+td.g6{text-align:center;font-variant-numeric:tabular-nums;color:#8b9bb8;font-size:13px}
+td.g6.hit{background:#143d31;color:#7fe3c0;font-weight:700}
+td.wd{color:#7d8ea8;font-size:12px}
+.f6 tfoot td{background:#111c30;font-weight:700;color:#9fb0c9;text-align:center;font-variant-numeric:tabular-nums}
+.f6 tfoot td:first-child{text-align:left}
 .colorleg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;
  color:#7d8ea8;margin:10px 0 0;line-height:1.9}
 .colorleg b{color:#9fb0c9;font-weight:600}
@@ -122,6 +133,7 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
     <span class="tab on" id="t1">未开赛 17</span>
     <span class="tab" id="t2">已结束 1103</span>
     <span class="tab" id="t3">单关走势 154</span>
+    <span class="tab" id="t4">前 6 场 52 天</span>
   </div>
   <div class="extbar">
     <span class="extlbl">官方模拟试玩</span>
@@ -203,10 +215,32 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
       只统计<b>开单关</b>且已完赛的场次，共 154 场（近 90 天）。这只是历史记录，不构成投注建议。
     </p>
   </section>
+  <section class="card hide" id="p4">
+    <div class="rangebar">
+      <span>区间</span>
+      <button class="rg on" data-lo="2" data-hi="3">2+3 球</button>
+      <button class="rg" data-lo="1" data-hi="2">1+2 球</button>
+      <button class="rg" data-lo="3" data-hi="4">3+4 球</button>
+      <span class="rgsep">|</span>
+      <span>每天取竞彩编号 001–006 的前 6 场，数字＝该场总进球，「中」＝落在所选区间</span>
+    </div>
+    <div class="wrap"><table class="tbl f6">
+      <thead><tr><th>日期</th><th>星期</th><th>001</th><th>002</th><th>003</th><th>004</th><th>005</th><th>006</th></tr></thead>
+      <tbody><tr><td class='d'>12-07</td><td class='wd'>周一</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='11'>11</td></tr><tr><td class='d'>12-06</td><td class='wd'>周日</td><td class='g6' data-g='8'>8</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='0'>0</td></tr><tr><td class='d'>12-05</td><td class='wd'>周六</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='8'>8</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>12-03</td><td class='wd'>周四</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='7'>7</td></tr><tr><td class='d'>12-01</td><td class='wd'>周二</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>11-30</td><td class='wd'>周一</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>11-29</td><td class='wd'>周日</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>11-28</td><td class='wd'>周六</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>11-27</td><td class='wd'>周五</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>11-26</td><td class='wd'>周四</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>11-25</td><td class='wd'>周三</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>11-24</td><td class='wd'>周二</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>11-23</td><td class='wd'>周一</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='8'>8</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>11-22</td><td class='wd'>周日</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-21</td><td class='wd'>周六</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>11-20</td><td class='wd'>周五</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-18</td><td class='wd'>周三</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>11-17</td><td class='wd'>周二</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-15</td><td class='wd'>周日</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-14</td><td class='wd'>周六</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>11-11</td><td class='wd'>周三</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>11-09</td><td class='wd'>周一</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='8'>8</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='0'>0</td></tr><tr><td class='d'>11-08</td><td class='wd'>周日</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-07</td><td class='wd'>周六</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>11-06</td><td class='wd'>周五</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-05</td><td class='wd'>周四</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>11-04</td><td class='wd'>周三</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>11-03</td><td class='wd'>周二</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>11-02</td><td class='wd'>周一</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>11-01</td><td class='wd'>周日</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-31</td><td class='wd'>周六</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>10-30</td><td class='wd'>周五</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-29</td><td class='wd'>周四</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='0'>0</td></tr><tr><td class='d'>10-28</td><td class='wd'>周三</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='8'>8</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='6'>6</td></tr><tr><td class='d'>10-27</td><td class='wd'>周二</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>10-26</td><td class='wd'>周一</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-25</td><td class='wd'>周日</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>10-24</td><td class='wd'>周六</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>10-23</td><td class='wd'>周五</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>10-22</td><td class='wd'>周四</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td></tr><tr><td class='d'>10-21</td><td class='wd'>周三</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='7'>7</td></tr><tr><td class='d'>10-20</td><td class='wd'>周二</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-18</td><td class='wd'>周日</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='0'>0</td></tr><tr><td class='d'>10-17</td><td class='wd'>周六</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='6'>6</td></tr><tr><td class='d'>10-16</td><td class='wd'>周五</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-15</td><td class='wd'>周四</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='9'>9</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>10-14</td><td class='wd'>周三</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='5'>5</td></tr><tr><td class='d'>10-13</td><td class='wd'>周二</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='6'>6</td></tr><tr><td class='d'>10-12</td><td class='wd'>周一</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='7'>7</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='4'>4</td></tr><tr><td class='d'>10-11</td><td class='wd'>周日</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='6'>6</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='5'>5</td><td class='g6' data-g='2'>2</td></tr><tr><td class='d'>10-10</td><td class='wd'>周六</td><td class='g6' data-g='0'>0</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='2'>2</td><td class='g6' data-g='3'>3</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='3'>3</td></tr><tr><td class='d'>10-09</td><td class='wd'>周五</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='4'>4</td><td class='g6' data-g='1'>1</td><td class='g6' data-g='3'>3</td></tr></tbody>
+      <tfoot>
+        <tr><td colspan="2">最大连出</td><td id="mx0">9</td><td id="mx1">2</td><td id="mx2">2</td><td id="mx3">5</td><td id="mx4">6</td><td id="mx5">3</td></tr>
+        <tr><td colspan="2">最大遗漏</td><td id="mn0">5</td><td id="mn1">7</td><td id="mn2">9</td><td id="mn3">5</td><td id="mn4">4</td><td id="mn5">5</td></tr>
+      </tfoot>
+    </table></div>
+    <p class="note" style="margin:10px 0 0">
+      共 52 天，最新在上。最大连出＝该列连续「中」的最长天数，最大遗漏＝连续不中的最长天数；
+      「无」表示当天该编号没有已完赛数据（按不中计算）。这是历史统计，不构成投注建议。
+    </p>
+  </section>
 </main>
 <script>
 function sw(n){
-  [1,2,3].forEach(function(i){
+  [1,2,3,4].forEach(function(i){
     var p=document.getElementById('p'+i), t=document.getElementById('t'+i);
     if(p) p.classList.toggle('hide', i!==n);
     if(t) t.classList.toggle('on', i===n);
@@ -215,5 +249,39 @@ function sw(n){
 document.getElementById('t1').onclick=function(){sw(1)};
 document.getElementById('t2').onclick=function(){sw(2)};
 document.getElementById('t3').onclick=function(){sw(3)};
+document.getElementById('t4').onclick=function(){sw(4)};
+
+(function(){
+  var tb=document.querySelector('.f6 tbody'); if(!tb) return;
+  var rows=tb.querySelectorAll('tr'), btns=document.querySelectorAll('.rg');
+  function apply(lo,hi){
+    var mx=[0,0,0,0,0,0], mn=[0,0,0,0,0,0];
+    for(var c=0;c<6;c++){
+      var rh=0, rm=0;
+      for(var r=0;r<rows.length;r++){
+        var cell=rows[r].children[c+2], g=cell.getAttribute('data-g');
+        var hit = g!=='' && g!==null && +g>=lo && +g<=hi;
+        cell.classList.toggle('hit', hit);
+        if(hit){ rh++; if(rh>mx[c]) mx[c]=rh; rm=0; }
+        else { rm++; if(rm>mn[c]) mn[c]=rm; rh=0; }
+      }
+    }
+    for(var k=0;k<6;k++){
+      var e1=document.getElementById('mx'+k), e2=document.getElementById('mn'+k);
+      if(e1) e1.textContent=mx[k];
+      if(e2) e2.textContent=mn[k];
+    }
+  }
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      b.onclick=function(){
+        for(var k=0;k<btns.length;k++) btns[k].classList.remove('on');
+        b.classList.add('on');
+        apply(+b.getAttribute('data-lo'), +b.getAttribute('data-hi'));
+      };
+    })(btns[i]);
+  }
+  apply(2,3);
+})();
 </script>
 </body></html>
