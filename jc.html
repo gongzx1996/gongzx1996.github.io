@@ -61,6 +61,10 @@ td.sgo.win.low{background:#143d31;color:#7fe3c0}
 td.sgo.win.mid{background:#4a3a12;color:#ffd166}
 td.sgo.win.high{background:#4a1d22;color:#ff9f9f}
 td.tier.t低{color:#7fe3c0} td.tier.t中{color:#ffd166} td.tier.t高{color:#ff9f9f}
+.exbtn{font-family:inherit;font-size:12.5px;font-weight:700;color:#052e22;
+ background:linear-gradient(180deg,#6ee7c8,#34d399);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.exwrap{cursor:pointer}
+.exright{margin-left:auto}
 .rangebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;
  color:#7d8ea8;margin:0 0 10px;line-height:1.9}
 .rg{font-family:inherit;font-size:12px;font-weight:600;color:#9fb0c9;background:#182339;
@@ -214,6 +218,7 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
       <div class="kv"><b>637</b><span>最低赔中出</span></div>
       <div class="kv"><b>357</b><span>中间赔中出</span></div>
       <div class="kv"><b>256</b><span>最高赔中出</span></div>
+      <div class="kv exwrap"><button class="exbtn" onclick="exportImg('.tbl.sg','单关走势',[64,70,186,50,50,50,54,80,50])">出图</button><span>导出图片</span></div>
     </div>
     <p class="colorleg">
       <b>中出赔率</b>：<span class="cl low">绿＝最低赔</span>
@@ -239,6 +244,7 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
       <button class="rg" data-lo="3" data-hi="4">3+4 球</button>
       <span class="rgsep">|</span>
       <span id="rgsum" class="rgsum"></span>
+      <span class="exright"><button class="exbtn" onclick="exportImg('.tbl.f6','前 6 场走势',[64,54,74,74,74,74,74,74])">出图</button></span>
     </div>
     <p class="note" style="margin:0 0 10px">
       每天取竞彩编号 001–006 的前 6 场。<b>「中」＝该场总进球落在所选区间</b>；没中显示<b>该列连续多少期没中</b>；<b>「无」＝当天没有这场</b>，不计入遗漏也不打断连出。表格显示最近 30 天，底部统计为全部历史。
@@ -314,4 +320,110 @@ document.getElementById('t4').onclick=function(){sw(4)};
   apply(2,3);
 })();
 </script>
+
+<script>
+(function(){
+  function cellStyle(c){
+    var k = c.className || '';
+    if (k.indexOf('hit') >= 0) return {bg:'#1a6b4f', fg:'#eafff6', bold:1};
+    if (k.indexOf('none') >= 0) return {fg:'#46566f'};
+    if (k.indexOf('win low') >= 0) return {bg:'#143d31', fg:'#7fe3c0', bold:1};
+    if (k.indexOf('win mid') >= 0) return {bg:'#4a3a12', fg:'#ffd166', bold:1};
+    if (k.indexOf('win high') >= 0) return {bg:'#4a1d22', fg:'#ff9f9f', bold:1};
+    if (k.indexOf('ping') >= 0) return {fg:'#8ad9ff', bold:1};
+    if (k.indexOf('back') >= 0) return {fg:'#ffb86b', bold:1};
+    if (k.indexOf('t低') >= 0) return {fg:'#7fe3c0', bold:1};
+    if (k.indexOf('t中') >= 0) return {fg:'#ffd166', bold:1};
+    if (k.indexOf('t高') >= 0) return {fg:'#ff9f9f', bold:1};
+    if (k.indexOf('deep') >= 0) return {fg:'#ff9f9f', bold:1};
+    if (k.indexOf('shallow') >= 0) return {fg:'#7fd6b0', bold:1};
+    if (k.indexOf('g6') >= 0) return {fg:'#c8d6ea'};
+    return {fg:'#c8d6ea'};
+  }
+
+  function build(tbl, title, widths){
+    var dpr = window.devicePixelRatio > 1 ? 2 : 1;
+    var padX = 12, rowH = 30, titleH = 46;
+    var W = widths.reduce(function(a,b){return a+b;},0) + padX*2;
+    var data = [];
+    [].slice.call(tbl.querySelectorAll('tr')).forEach(function(tr){
+      var cells = [].slice.call(tr.children).filter(function(c){
+        return c.tagName === 'TD' || c.tagName === 'TH';
+      });
+      if (!cells.length) return;
+      data.push({cells: cells, head: !!tr.closest('thead'), foot: !!tr.closest('tfoot')});
+    });
+    var H = titleH + data.length*rowH + padX*2;
+    var cv = document.createElement('canvas');
+    cv.width = W*dpr; cv.height = H*dpr;
+    var ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#0b1120'; ctx.fillRect(0,0,W,H);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#e8eefc';
+    ctx.font = 'bold 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(title, padX, 22);
+    ctx.fillStyle = '#5f708c';
+    ctx.font = '11px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    var d = new Date();
+    ctx.fillText('league-odds · ' + d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(), padX, 38);
+    var y = titleH;
+    data.forEach(function(row, ri){
+      ctx.fillStyle = row.head ? '#1b2942' : (row.foot ? '#0a1322' : (ri % 2 ? '#0f1829' : '#0b1120'));
+      ctx.fillRect(0, y, W, rowH);
+      var x = padX, ci = 0;
+      row.cells.forEach(function(cell){
+        var span = parseInt(cell.getAttribute('colspan') || '1', 10);
+        var w = 0;
+        for (var k=0;k<span;k++) w += (widths[ci+k] || 60);
+        var st = cellStyle(cell);
+        if (st.bg){ ctx.fillStyle = st.bg; ctx.fillRect(x+1, y+3, w-2, rowH-6); }
+        ctx.fillStyle = st.fg;
+        ctx.font = (st.bold ? 'bold ' : '') + '13px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+        var left = (ci < 2);
+        ctx.textAlign = left ? 'left' : 'center';
+        ctx.fillText(cell.textContent.trim(), left ? x+8 : x+w/2, y+rowH/2);
+        x += w; ci += span;
+      });
+      y += rowH;
+    });
+    return cv;
+  }
+
+  function show(cv, title){
+    var old = document.getElementById('imgmodal');
+    if (old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'imgmodal';
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(3,6,12,.93);z-index:99;display:flex;' +
+      'flex-direction:column;align-items:center;padding:16px;overflow:auto';
+    var bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;justify-content:center';
+    var tip = document.createElement('div');
+    tip.textContent = title + ' · 长按图片保存（电脑右键另存）';
+    tip.style.cssText = 'color:#9fb0c9;font-size:12.5px';
+    var btn = document.createElement('button');
+    btn.textContent = '关闭';
+    btn.style.cssText = 'font-family:inherit;font-size:12.5px;padding:6px 14px;border-radius:8px;' +
+      'border:1px solid #2c3b58;background:#182339;color:#c9d6ea';
+    btn.onclick = function(){ m.remove(); };
+    bar.appendChild(tip); bar.appendChild(btn);
+    var img = document.createElement('img');
+    img.src = cv.toDataURL('image/png');
+    img.style.cssText = 'max-width:100%;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.6)';
+    m.appendChild(bar); m.appendChild(img);
+    m.onclick = function(e){ if (e.target === m) m.remove(); };
+    document.body.appendChild(m);
+  }
+
+  window.exportImg = function(sel, title, widths){
+    var tbl = document.querySelector(sel);
+    if (!tbl) return;
+    try { show(build(tbl, title, widths), title); }
+    catch (e) { alert('出图失败：' + e.message); }
+  };
+})();
+</script>
+
 </body></html>
