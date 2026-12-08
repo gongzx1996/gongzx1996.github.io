@@ -164,6 +164,34 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
   border-bottom:1px dashed #243049;white-space:normal}
  .tbl tbody td:nth-child(4)::before{content:none}
  .tbl tbody td:nth-child(4) i{margin:0 6px}
+
+ /* —— 单关卡片：对阵为主标题，赔率三连排 —— */
+ .tbl.sg tbody td:nth-child(3){display:block;font-size:15px;font-weight:700;padding:0 0 6px;
+  margin-bottom:4px;border-bottom:1px dashed #243049;text-align:left;white-space:normal}
+ .tbl.sg tbody td:nth-child(3)::before{content:none}
+ .tbl.sg tbody td:nth-child(3) i{margin:0 6px}
+ .tbl.sg tbody td[data-label='比分']{display:inline-flex;width:auto;padding:2px 10px;margin:2px 0 6px;
+  border-radius:999px;background:#16233a;color:#cfe0f5;font-size:12px;font-weight:700;text-align:left}
+ .tbl.sg tbody td[data-label='胜'],.tbl.sg tbody td[data-label='平'],.tbl.sg tbody td[data-label='负']{
+  display:inline-flex;flex:1 1 30%;justify-content:center;align-items:baseline;gap:4px;
+  padding:8px 0;margin:0 2px 4px;border-radius:9px;border:1px solid #22314a;
+  font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+ .tbl.sg tbody td[data-label='胜']::before,.tbl.sg tbody td[data-label='平']::before,
+ .tbl.sg tbody td[data-label='负']::before{content:attr(data-label);font-size:11px;color:#7d8ea8;font-weight:500}
+
+ /* —— 矩阵表（001–006 遗漏 / 001 走势）保持表格布局 —— */
+ .tbl.f6,.vtab{display:table!important;min-width:0!important}
+ .tbl.f6 thead,.vtab thead{display:table-header-group!important}
+ .tbl.f6 tbody,.vtab tbody{display:table-row-group!important}
+ .tbl.f6 tbody tr,.vtab tbody tr{display:table-row!important;background:transparent!important;
+  border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+ .tbl.f6 tbody td,.vtab tbody td{display:table-cell!important;border-bottom:1px solid #17202f!important;
+  padding:4px 2px!important;text-align:center!important;font-size:11px!important;white-space:nowrap}
+ .tbl.f6 tbody td::before,.vtab tbody td::before{content:none!important}
+ .tbl.f6 tbody td.d,.tbl.f6 tbody td.wd{text-align:left!important;padding-left:6px!important}
+ .tbl.f6 td.g6{width:auto}
+ .vtab{min-width:720px!important}
+ #p5 .wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
 }
 </style></head><body>
 <div class="disc">免责声明：本页面仅为赛事数据的统计与展示工具，所有内容仅供参考，<b>不构成任何投注建议</b>，也不提供购彩渠道或引导。请理性看待数据。</div>
