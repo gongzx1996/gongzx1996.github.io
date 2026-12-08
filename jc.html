@@ -22,6 +22,8 @@ a.back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight
  text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(56,189,248,.28);letter-spacing:.3px}
 a.back:active{transform:translateY(1px);box-shadow:none}
 a.back.red{color:#3a0707;background:linear-gradient(180deg,#ffb3b3,#ef5350);box-shadow:0 4px 14px rgba(239,83,80,.25)}
+a.back.yellow{color:#3a2a05;background:linear-gradient(180deg,#ffe08a,#f6c344);box-shadow:0 4px 14px rgba(246,195,68,.22)}
+a.back.home{color:#c9d6ea;background:#182339;border:1px solid #2c3b58;box-shadow:none;font-weight:600}
 main{max-width:1100px;margin:0 auto;padding:0 12px}
 .card{background:linear-gradient(180deg,#151f35,#111a2c);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
@@ -80,8 +82,10 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
 <div class="top">
   <div class="brand"><span class="dot"></span>竞彩视角</div>
   <div class="sub">未开赛：模型 vs 竞彩 SP · 已结束：竞彩让球 vs 亚盘</div>
-  <a class="back" href="./index.html">← 联赛盘路</a>
+  <a class="back home" href="./index.html">首页</a>
+  <a class="back" href="./league.html">← 联赛盘路</a>
   <a class="back red" href="./lottery.html">大乐透 →</a>
+  <a class="back yellow" href="./pl3.html">排列三</a>
 </div>
 <main>
   <div class="tabs">
