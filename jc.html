@@ -361,6 +361,13 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
 .vkey{font-size:11px;color:#6b7c9c;margin:0 0 10px}
 .vkey i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;
  vertical-align:-1px}
+
+/* 性能：长表格只渲染可视区域，减少首屏布局开销 */
+.tbl tbody tr,.vtab tbody tr,.f6 tbody tr{content-visibility:auto;contain-intrinsic-size:auto 34px}
+@media(max-width:640px){
+  th{position:static!important}
+  .vtab td.v1{position:static!important}
+}
 </style>
 <div class="vbar">
   <span class="rgsep" style="color:#7d8ea8;font-size:12px">表格显示最近 60 期 · 统计口径为全部 655 期</span>
