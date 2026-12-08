@@ -75,8 +75,13 @@ td.g6.hit{background:#1a6b4f;color:#eafff6;font-weight:800;box-shadow:inset 0 0 
 .f6 tbody tr:nth-child(even) td.g6.hit{background:#1a6b4f}
 .f6 tbody tr:hover td{background:#17253d}
 .f6 tbody tr:hover td.g6.hit{background:#1f7d5c}
-.f6 thead th{position:sticky;top:0;background:#131d31;z-index:1}
+.f6 thead th{background:#131d31}
+.f6{table-layout:fixed;width:100%;min-width:0}
+.f6 th:nth-child(1),.f6 td:nth-child(1){width:66px}
+.f6 th:nth-child(2),.f6 td:nth-child(2){width:58px}
 .f6 td.d{font-variant-numeric:tabular-nums;color:#c8d6ea}
+.f6 th{text-align:center}
+.f6 th:nth-child(1),.f6 th:nth-child(2){text-align:left}
 td.wd{color:#7d8ea8;font-size:12px}
 .f6 tfoot td{background:#111c30;font-weight:700;color:#9fb0c9;text-align:center;font-variant-numeric:tabular-nums}
 .f6 tfoot td:first-child{text-align:left}
