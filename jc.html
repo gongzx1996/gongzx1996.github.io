@@ -17,8 +17,9 @@ color:var(--txt);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft 
 .brand{font-size:20px;font-weight:700;letter-spacing:.8px;display:flex;align-items:center;justify-content:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;box-shadow:0 0 10px #60a5fa}
 .sub{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.8px}
-a.back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#062033;
- background:linear-gradient(180deg,#8ad9ff,#38bdf8);padding:10px 16px;border-radius:12px;
+.navrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+a.back{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#062033;
+ background:linear-gradient(180deg,#8ad9ff,#38bdf8);padding:7px 12px;border-radius:9px;
  text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(56,189,248,.28);letter-spacing:.3px}
 a.back:active{transform:translateY(1px);box-shadow:none}
 a.back.red{color:#3a0707;background:linear-gradient(180deg,#ffb3b3,#ef5350);box-shadow:0 4px 14px rgba(239,83,80,.25)}
@@ -88,10 +89,12 @@ tr.ana td{padding:0 6px 10px;border-bottom:0}
 <div class="top">
   <div class="brand"><span class="dot"></span>竞彩视角</div>
   <div class="sub">未开赛：模型 vs 竞彩 SP · 已结束：竞彩让球 vs 亚盘</div>
-  <a class="back home" href="./index.html">首页</a>
-  <a class="back" href="./league.html">← 联赛盘路</a>
-  <a class="back red" href="./lottery.html">大乐透 →</a>
-  <a class="back yellow" href="./pl3.html">排列三</a>
+  <div class="navrow">
+    <a class="back home" href="./index.html">首页</a>
+    <a class="back" href="./league.html">← 联赛盘路</a>
+    <a class="back red" href="./lottery.html">大乐透 →</a>
+    <a class="back yellow" href="./pl3.html">排列三</a>
+  </div>
 </div>
 <main>
   <div class="tabs">
