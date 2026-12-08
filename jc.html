@@ -50,6 +50,15 @@ tr.lo td.num:last-child{color:#7fd6b0;font-weight:700}
 .note b{color:#8b9bb8}
 .hide{display:none}
 .restline{font-size:10.5px;color:#6b7c9c;margin-top:3px}
+tr.ana td{padding:0 6px 10px;border-bottom:0}
+.ana-box{background:#0e1a2c;border:1px solid #1d2a44;border-left:2px solid #4a6b9a;
+ border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.75;color:#9fb0c9}
+.ana-box::before{content:"数据解读 · ";color:#6f8bb5;font-weight:600}
+@media(max-width:640px){
+ tr.ana{background:transparent!important;border:0!important;padding:0!important;margin:-6px 0 10px!important}
+ tr.ana td{display:block!important;padding:0!important;border:0!important}
+ tr.ana td::before{content:none!important}
+}
 /* 手机端：表格改卡片 */
 @media (max-width:640px){
  .wrap{overflow:visible}
