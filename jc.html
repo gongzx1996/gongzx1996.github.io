@@ -698,12 +698,14 @@ document.addEventListener('click',function(e){
     return t + '…';
   }
 
+  function hasCls(k, w){ return (' ' + k + ' ').indexOf(' ' + w + ' ') >= 0; }
+
   function cellStyle(c){
     var k = c.className || '';
-    if (k.indexOf('vg hot') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
-    if (k.indexOf('vg on') >= 0) return {bg:'#f0a35e', fg:'#2a1a05', bold:1};
-    if (k.indexOf('vh rev') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
-    if (k.indexOf('vh on') >= 0) return {bg:'#7bd6a8', fg:'#06301f', bold:1};
+    if (hasCls(k,'vg') && hasCls(k,'hot')) return {bg:'#e2596b', fg:'#ffffff', bold:1};
+    if (hasCls(k,'vg') && hasCls(k,'on')) return {bg:'#f0a35e', fg:'#2a1a05', bold:1};
+    if (hasCls(k,'vh') && hasCls(k,'rev')) return {bg:'#e2596b', fg:'#ffffff', bold:1};
+    if (hasCls(k,'vh') && hasCls(k,'on')) return {bg:'#7bd6a8', fg:'#06301f', bold:1};
     if (k.indexOf('vo win low') >= 0) return {bg:'#143d31', fg:'#7fe3c0', bold:1};
     if (k.indexOf('vo win mid') >= 0) return {bg:'#4a3a12', fg:'#ffd166', bold:1};
     if (k.indexOf('vo win high') >= 0) return {bg:'#e2596b', fg:'#ffffff', bold:1};
