@@ -424,7 +424,6 @@ tr.ana.hide{display:none!important}
  vertical-align:-1px}
 
 /* 性能：长表格只渲染可视区域，减少首屏布局开销 */
-.tbl tbody tr,.vtab tbody tr,.f6 tbody tr{content-visibility:auto;contain-intrinsic-size:auto 34px}
 @media(max-width:640px){
   th{position:static!important}
   .vtab td.v1{position:static!important}
@@ -501,6 +500,8 @@ document.getElementById('t5').onclick=function(){sw(5)};
   var tb=document.querySelector('.f6 tbody'); if(!tb) return;
   var rows=tb.querySelectorAll('tr'), btns=document.querySelectorAll('#p4 .rangebar .rg');
   function apply(lo,hi){
+    lo = (lo === null || lo === undefined || isNaN(+lo)) ? 1 : +lo;
+    hi = (hi === null || hi === undefined || isNaN(+hi)) ? 2 : +hi;
     var mx=[0,0,0,0,0,0], mn=[0,0,0,0,0,0], hc=[0,0,0,0,0,0], tot=0, hits=0;
     for(var c=0;c<6;c++){
       var rh=0, rm=0;
@@ -538,6 +539,10 @@ document.getElementById('t5').onclick=function(){sw(5)};
     })(btns[i]);
   }
   apply(1,2);
+  if(btns.length){
+    for(var bi=0;bi<btns.length;bi++) btns[bi].classList.remove('on');
+    btns[0].classList.add('on');
+  }
 
   // ---- 单关：区间 + 分页 + 出图 ----
   (function(){
